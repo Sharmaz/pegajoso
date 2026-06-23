@@ -5,8 +5,14 @@ production stylesheet in assets/built/screen.css using: npm run dev
 
 */
 
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
 /* Lib - Local component imports
 /* ---------------------------------------------------------- */
+
+/* Design system */
+@import "tokens.css";
+@import "typography.css";
 
 /* Base components */
 @import "vars.css";
@@ -35,7 +41,9 @@ html,
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    background: #ffffff;
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .gh-main {
@@ -79,6 +87,28 @@ html,
 .gh-head-actions a svg {
     height: 1.8rem;
     fill: currentcolor;
+}
+
+.gh-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.6rem;
+    height: 3.6rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+}
+
+.gh-theme-toggle svg {
+    height: 1.8rem;
+    width: 1.8rem;
+}
+
+[x-cloak] {
+    display: none !important;
 }
 
 .gh-head-actions a:first-child svg {

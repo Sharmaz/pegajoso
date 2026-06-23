@@ -1,5 +1,10 @@
 <!DOCTYPE html>
-<html lang="{{@site.locale}}">
+<html
+    lang="{{@site.locale}}"
+    x-data="{ light: localStorage.getItem('pegajoso-theme') === 'light' }"
+    x-init="$watch('light', value => localStorage.setItem('pegajoso-theme', value ? 'light' : 'dark'))"
+    :class="{ light: light }"
+>
 <head>
 
     <meta charset="utf-8" />
