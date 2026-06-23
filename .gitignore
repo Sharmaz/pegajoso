@@ -3,6 +3,10 @@
 /tmp
 /out-tsc
 
+# Ghost theme build output
+/assets/built
+*.zip
+
 # Runtime data
 pids
 *.pid
