@@ -1,0 +1,67 @@
+{
+    "name": "pegajoso",
+    "description": "Personal Ghost theme for ivanrobles.pro",
+    "version": "0.1.0",
+    "engines": {
+        "ghost": ">=5.0.0"
+    },
+    "license": "MIT",
+    "screenshots": {
+        "desktop": "assets/screenshot-desktop.jpg"
+    },
+    "scripts": {
+        "dev": "vite",
+        "build": "vite build",
+        "validate": "gscan .",
+        "zip": "npm run build && bestzip $npm_package_name.zip assets/* partials/* members/* *.hbs package.json",
+        "test": "npm run zip && gscan ."
+    },
+    "author": {
+        "name": "Ivan Robles",
+        "email": "irae45@gmail.com",
+        "url": "https://ivanrobles.pro"
+    },
+    "gpm": {
+        "type": "theme",
+        "categories": [
+            "Minimal",
+            "Personal"
+        ]
+    },
+    "keywords": [
+        "ghost",
+        "theme",
+        "ghost-theme"
+    ],
+    "devDependencies": {
+        "@tailwindcss/vite": "^4.0.0",
+        "bestzip": "^3.0.1",
+        "gscan": "^6.3.0",
+        "tailwindcss": "^4.0.0",
+        "vite": "^5.4.0"
+    },
+    "dependencies": {
+        "alpinejs": "^3.14.0",
+        "prismjs": "^1.29.0"
+    },
+    "config": {
+        "card_assets": true,
+        "posts_per_page": 15,
+        "image_sizes": {
+            "xxs": { "width": 30 },
+            "xs": { "width": 100 },
+            "s": { "width": 300 },
+            "m": { "width": 600 },
+            "l": { "width": 1200 },
+            "xl": { "width": 2000 }
+        },
+        "custom": {
+            "dev_mode": {
+                "type": "boolean",
+                "default": false,
+                "description": "Load assets from the Vite dev server instead of assets/built."
+            }
+        }
+    },
+    "type": "module"
+}
