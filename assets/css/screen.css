@@ -10,15 +10,15 @@ production stylesheet in assets/built/screen.css using: npm run dev
 /* Lib - Local component imports
 /* ---------------------------------------------------------- */
 
-/* Design system */
-@import "tokens.css";
-@import "typography.css";
-
 /* Base components */
 @import "vars.css";
 @import "components/global.css";
 @import "components/forms.css";
 @import "components/buttons.css";
+
+/* Design system */
+@import "tokens.css";
+@import "typography.css";
 
 /* Ghost components */
 @import "ghost/header.css";
