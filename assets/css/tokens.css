@@ -1,31 +1,26 @@
 @import "tailwindcss";
 
 @theme static {
-    --color-bg: #0b0b0d;
+    --color-background: #0b0b0d;
     --color-surface: #15151a;
     --color-surface-2: #1d1d23;
     --color-border: #2a2a32;
-
     --color-text-primary: #ebe9e6;
     --color-text-secondary: #a3a1a8;
     --color-text-tertiary: #6b6970;
-
-    --color-base: var(--color-text-primary);
     --color-accent: hsl(var(--accent-hue) 85% 62%);
     --color-primary: var(--ghost-accent-color, var(--color-accent));
     --color-success: #6bbf7b;
     --color-error: #f0735a;
-
     --color-tag-javascript: #e8c468;
     --color-tag-react: #6ec3e0;
     --color-tag-frontend: #c6a6e0;
     --color-tag-css: #ef9bbd;
     --color-tag-architecture: #8fcf9c;
     --color-tag-performance: #f0966f;
-
-    --font-serif: "Fraunces", Georgia, serif;
-    --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-mono: "IBM Plex Mono", Menlo, Consolas, monospace;
+    --font-serif: "Fraunces", "Georgia", serif;
+    --font-sans: "IBM Plex Sans", -apple-system, "BlinkMacSystemFont", "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", "Menlo", "Consolas", monospace;
 }
 
 @property --accent-hue {
@@ -42,6 +37,7 @@
 
 :root {
     --accent-hue: 280;
+
     animation: accent-shift 18s ease-in-out infinite;
 }
 
@@ -52,11 +48,10 @@
 }
 
 .light {
-    --color-bg: #f7f5f1;
-    --color-surface: #ffffff;
+    --color-background: #f7f5f1;
+    --color-surface: #fff;
     --color-surface-2: #ececea;
     --color-border: #ddd9d2;
-
     --color-text-primary: #1a1a1d;
     --color-text-secondary: #4d4b52;
     --color-text-tertiary: #84828a;

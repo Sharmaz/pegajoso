@@ -1,26 +1,5 @@
-/* Variables
-/* ---------------------------------------------------------- */
-
 :root {
-
-    /* Colours, fonts: defined in tokens.css */
-
-    /* Font weights */
-    --font-light: 100;
-    --font-normal: 400;
-    --font-bold: 700;
-    --font-heavy: 800;
-
-    /* Breakpoints */
-    --xlarge: 1680px;
-    --large: 1280px;
-    --medium: 980px;
-    --small: 740px;
-    --xsmall: 480px;
-
-    /* Sizes */
-    --height: 4rem;
-    --margin: 2rem;
-    --radius: 0.5rem;
-
+    --font-weight-normal: 400;
+    --control-height: 4rem;
+    --border-radius: 0.5rem;
 }
