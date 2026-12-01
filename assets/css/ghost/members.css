@@ -1,6 +1,3 @@
-/* Members Auth Template
-/* ---------------------------------------------------------- */
-
 .gh-auth-form {
     width: 100%;
     max-width: 600px;
@@ -14,14 +11,14 @@
 }
 
 .gh-auth-form p {
-    margin: 10px 0 4vmin 0;
+    margin: 10px 0 4vmin;
     font-size: 1.7rem;
-    color: rgba(0,0,0,0.6)
+    color: rgb(0 0 0 / 60%);
 }
 
 .gh-auth-form p small {
     display: inline-block;
-    margin: 15px 0 0 0;
+    margin: 15px 0 0;
     font-size: 1.4rem;
 }
 
@@ -37,19 +34,17 @@
     margin-left: 10px;
 }
 
-@media (max-width: 600px) {
+@media (width <= 600px) {
     .gh-auth-box {
         flex-direction: column;
         max-width: 400px;
     }
+
     .gh-auth-box .gh-button {
         width: 100%;
-        margin: 15px 0 0 0;
+        margin: 15px 0 0;
     }
 }
-
-/* Members Forms
-/* ---------------------------------------------------------- */
 
 form[data-members-form] .gh-button-loader,
 form[data-members-form] .message-success,
@@ -69,15 +64,18 @@ form[data-members-form] .message-error {
     height: 15px;
     width: 15px;
 }
+
 .message-success svg {
     fill: #fff;
 }
+
 .message-error svg {
     fill: var(--color-error);
 }
 
 form[data-members-form].success .message-success,
 form[data-members-form].error .message-error {
+    display: block;
     position: fixed;
     top: 20px;
     left: 4vmin;
@@ -91,12 +89,13 @@ form[data-members-form].error .message-error {
     line-height: 1.5em;
     font-weight: 500;
     text-align: center;
-    background: var(--color-base);
-    border-radius: var(--radius);
+    border-radius: var(--border-radius);
 }
+
 form[data-members-form].success .message-success {
     background: var(--color-success);
 }
+
 form[data-members-form].error .message-error {
     color: var(--color-error);
     background: #fff;
@@ -108,14 +107,10 @@ form[data-members-form] .gh-button {
     min-width: 120px;
 }
 
-/*-- Loading --*/
-
-/* Hide button text */
 form[data-members-form].loading .gh-button-content {
     visibility: hidden;
 }
 
-/* Show loading spinner */
 form[data-members-form].loading .gh-button-loader {
     display: inline-block;
     position: absolute;
@@ -126,16 +121,6 @@ form[data-members-form].loading .gh-button-loader {
 }
 
 .gh-button-loader svg path,
-.gh-button-loader svg rect{
-  fill: #fff;
-}
-
-/*-- Show success message on success --*/
-form[data-members-form].success .message-success {
-    display: block;
-}
-
-/*-- Show error message on error --*/
-form[data-members-form].error .message-error {
-    display: block;
+.gh-button-loader svg rect {
+    fill: #fff;
 }
