@@ -1,71 +1,142 @@
-/*
-This script continously loads post as the user scrolls the page. It uses the IntersectionObserver API to detect when the last post is in view. When the last post is in view, it fetches the next page and appends the posts to the page. It then checks if there is a next page and if there is, it continues to observe the last post. If there is no next page, it disconnects the observer. 
+const pageRequestTimeoutInMilliseconds = 10000;
+const retryDelaysInMilliseconds = [1000, 3000];
 
-Importantly, for this script to work, it requires that each card have the `post` class and that the card container have the `gh-postfeed` class
-*/
+let nextPageUrl = document.querySelector("link[rel=next]")?.getAttribute("href");
 
-let link = document.querySelector('link[rel="next"]')?.getAttribute('href');
+class PageLoadError extends Error {
+    constructor(message, { isTransient, cause } = {}) {
+        super(message, { cause });
+        this.name = "PageLoadError";
+        this.isTransient = isTransient;
+    }
+}
 
-// Fetch and parse next page
-async function getNextPage(url) {
+function toAbsoluteUrl(possiblyRelativeUrl) {
+    return new URL(possiblyRelativeUrl, window.location.href).href;
+}
+
+function findPostUrl(post) {
+    const postLink = post.querySelector(".gh-card-link");
+
+    return postLink ? toAbsoluteUrl(postLink.getAttribute("href")) : null;
+}
+
+function wait(delayInMilliseconds) {
+    return new Promise((resolve) => setTimeout(resolve, delayInMilliseconds));
+}
+
+function waitUntilOnline() {
+    return new Promise((resolve) => window.addEventListener("online", resolve, { once: true }));
+}
+
+async function fetchPageHtml(pageUrl) {
+    let pageResponse;
+
     try {
-        const res = await fetch(url);
-        
-        if (!res.ok) {
-            throw new Error('Failed to fetch page')
-        }
-        
-        const nextPageHtml = await res.text();
-        const parser = new DOMParser();
-        const parsed = parser.parseFromString(nextPageHtml, 'text/html');
-        const posts = parsed.querySelectorAll('.post');
-        const nextLink = parsed.querySelector('link[rel="next"]')?.getAttribute('href');
-        
-        return {posts, nextLink}
+        pageResponse = await fetch(pageUrl, { signal: AbortSignal.timeout(pageRequestTimeoutInMilliseconds) });
+    } catch (networkError) {
+        throw new PageLoadError("Could not reach the next page", { isTransient: true, cause: networkError });
+    }
 
-    } catch (error) {
-        throw new Error(error)
+    if (!pageResponse.ok) {
+        throw new PageLoadError(`The next page responded with ${pageResponse.status}`, {
+            isTransient: pageResponse.status >= 500 || pageResponse.status === 429,
+        });
+    }
+
+    try {
+        return await pageResponse.text();
+    } catch (readError) {
+        throw new PageLoadError("Could not read the next page", { isTransient: true, cause: readError });
+    }
+}
+
+async function fetchPage(pageUrl) {
+    const pageDocument = new DOMParser().parseFromString(await fetchPageHtml(pageUrl), "text/html");
+    const posts = [...pageDocument.querySelectorAll(".post")];
+
+    if (posts.length === 0) {
+        throw new PageLoadError("The next page has no posts", { isTransient: false });
+    }
+
+    return {
+        posts,
+        followingPageUrl: pageDocument.querySelector("link[rel=next]")?.getAttribute("href"),
+    };
+}
+
+async function fetchPageWithRetries(pageUrl) {
+    let retriesUsed = 0;
+
+    while (true) {
+        try {
+            return await fetchPage(pageUrl);
+        } catch (pageLoadError) {
+            if (!navigator.onLine) {
+                await waitUntilOnline();
+                continue;
+            }
+
+            if (!pageLoadError.isTransient || retriesUsed === retryDelaysInMilliseconds.length) {
+                throw pageLoadError;
+            }
+
+            await wait(retryDelaysInMilliseconds[retriesUsed]);
+            retriesUsed++;
+        }
     }
 }
 
 export default function infiniteScroll() {
-    
-    if (!link) { return; }
+    const postFeed = document.querySelector(".gh-postfeed");
+    const lastPost = postFeed?.querySelector(".post:last-of-type");
 
-    const options = {
-        // When the last card is within a 150px of the viewport, fetch the next page. This provides a smoother transition between pages 
-       rootMargin: '150px',
+    if (!nextPageUrl || !lastPost) {
+        return;
     }
 
-    const callback = (entries, observer) => {
-        try {
-            entries.forEach(entry => {
-            
-                if (entry.isIntersecting) {
-                    
-                    if (link) {
-                        getNextPage(link).then(({posts, nextLink}) => {
-                            posts.forEach(post => {
-                                document.querySelector('.gh-postfeed').append(post)
-                            })
+    const loadedPageUrls = new Set();
+    const displayedPostUrls = new Set([...postFeed.querySelectorAll(".post")].map(findPostUrl).filter(Boolean));
+    let isLoadingPage = false;
 
-                            if (nextLink) {
-                                link = nextLink;
-                                observer.observe(document.querySelector('.post:last-of-type'))
-                            } else {
-                                observer.disconnect()
-                            }
-                        })
-                    }
-                }
-            })
-        } catch (error) {
-            console.log(error)
+    const lastPostObserver = new IntersectionObserver((lastPostIntersections) => {
+        const visibleLastPost = lastPostIntersections.find((lastPostIntersection) => lastPostIntersection.isIntersecting)?.target;
+
+        if (!visibleLastPost || isLoadingPage) {
+            return;
+        }
+
+        lastPostObserver.unobserve(visibleLastPost);
+        loadNextPage();
+    }, { rootMargin: "150px" });
+
+    async function loadNextPage() {
+        const pageUrl = toAbsoluteUrl(nextPageUrl);
+
+        if (loadedPageUrls.has(pageUrl)) {
+            return;
+        }
+
+        isLoadingPage = true;
+
+        try {
+            const { posts, followingPageUrl } = await fetchPageWithRetries(pageUrl);
+            const newPosts = posts.filter((post) => !displayedPostUrls.has(findPostUrl(post)));
+
+            loadedPageUrls.add(pageUrl);
+            newPosts.map(findPostUrl).filter(Boolean).forEach((postUrl) => displayedPostUrls.add(postUrl));
+            postFeed.append(...newPosts);
+            nextPageUrl = followingPageUrl;
+
+            if (nextPageUrl) {
+                lastPostObserver.observe(postFeed.querySelector(".post:last-of-type"));
+            }
+        } catch (pageLoadError) {
+            console.error(pageLoadError);
+        } finally {
+            isLoadingPage = false;
         }
     }
 
-    let observer = new IntersectionObserver(callback, options);
-
-    observer.observe(document.querySelector('.post:last-of-type'))
-
+    lastPostObserver.observe(lastPost);
 }
