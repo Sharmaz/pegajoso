@@ -1,4 +1,9 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+
+@source "../../*.hbs";
+@source "../../partials";
+@source "../../members";
+@source "../js";
 
 @theme static {
     --color-background: #0b0b0d;
