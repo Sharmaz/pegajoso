@@ -10,13 +10,13 @@
         "desktop": "assets/screenshot-desktop.jpg"
     },
     "scripts": {
-        "develop": "vite",
+        "dev": "vite",
         "build": "vite build",
         "lint": "npm run lint:styles && npm run lint:scripts",
         "lint:styles": "stylelint \"assets/css/**/*.css\"",
         "lint:scripts": "eslint assets/js",
         "validate": "gscan .",
-        "zip": "npm run build && bestzip $npm_package_name.zip assets/* partials/* members/* *.hbs package.json",
+        "zip": "npm run build && bestzip $npm_package_name.zip assets/* partials/* *.hbs package.json",
         "verify": "npm run zip && npm run validate",
         "audit:production": "npm audit --omit=dev --audit-level=high"
     },
@@ -65,7 +65,7 @@
             "xl": { "width": 2000 }
         },
         "custom": {
-            "dev_mode": {
+            "load_assets_from_vite": {
                 "type": "boolean",
                 "default": false,
                 "description": "Load assets from the Vite dev server instead of assets/built."

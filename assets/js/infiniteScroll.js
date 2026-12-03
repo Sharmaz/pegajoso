@@ -1,8 +1,6 @@
 const pageRequestTimeoutInMilliseconds = 10000;
 const retryDelaysInMilliseconds = [1000, 3000];
 
-let nextPageUrl = document.querySelector("link[rel=next]")?.getAttribute("href");
-
 class PageLoadError extends Error {
     constructor(message, { isTransient, cause } = {}) {
         super(message, { cause });
@@ -16,7 +14,7 @@ function toAbsoluteUrl(possiblyRelativeUrl) {
 }
 
 function findPostUrl(post) {
-    const postLink = post.querySelector(".gh-card-link");
+    const postLink = post.querySelector(".post-card-link");
 
     return postLink ? toAbsoluteUrl(postLink.getAttribute("href")) : null;
 }
@@ -87,9 +85,10 @@ async function fetchPageWithRetries(pageUrl) {
     }
 }
 
-export default function infiniteScroll() {
-    const postFeed = document.querySelector(".gh-postfeed");
+export default function startInfiniteScroll() {
+    const postFeed = document.querySelector(".post-feed");
     const lastPost = postFeed?.querySelector(".post:last-of-type");
+    let nextPageUrl = document.querySelector("link[rel=next]")?.getAttribute("href");
 
     if (!nextPageUrl || !lastPost) {
         return;

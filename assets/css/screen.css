@@ -1,21 +1,18 @@
 @import "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap";
-@import "vars.css";
 @import "components/global.css";
-@import "components/forms.css";
 @import "components/buttons.css";
 @import "tokens.css";
 @import "typography.css";
-@import "ghost/header.css";
+@import "ghost/site-header.css";
 @import "ghost/content.css";
-@import "ghost/readmore.css";
-@import "ghost/members.css";
-@import "ghost/errors.css";
-@import "ghost/footer.css";
+@import "ghost/post-navigation.css";
+@import "ghost/error-page.css";
+@import "ghost/site-footer.css";
 @import "ghost/pagination.css";
 @import "ghost/comments.css";
 
 html,
-.gh-viewport {
+.site-layout {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
@@ -24,38 +21,38 @@ html,
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.gh-main {
+.site-main {
     flex: 1 0 auto;
     display: flex;
     flex-direction: column;
 }
 
-.gh-page {
+.page-gutter {
     padding: 0 4vmin;
 }
 
-.gh-article {
+.article-page {
     padding: 8vmin 0;
 }
 
-.gh-postfeed {
+.post-feed {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
     gap: 4.8vmin 4vmin;
     padding: 8vmin 0;
 }
 
-.gh-postfeed > :first-child {
+.post-feed > :first-child {
     grid-column: 1 / -1;
 }
 
-.gh-container {
+.site-width-container {
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
 }
 
-.gh-theme-toggle {
+.theme-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -68,7 +65,7 @@ html,
     cursor: pointer;
 }
 
-.gh-theme-toggle svg {
+.theme-toggle svg {
     height: 1.8rem;
     width: 1.8rem;
 }
@@ -77,24 +74,24 @@ html,
     display: none !important;
 }
 
-.gh-card-link {
+.post-card-link {
     display: flex;
     flex-direction: column;
 }
 
-.gh-card-image {
+.post-card-image {
     width: 100%;
     object-fit: cover;
     margin-bottom: 4vmin;
     aspect-ratio: 1 / 1;
 }
 
-.gh-card-image:first-of-type {
+.post-card-image:first-of-type {
     aspect-ratio: 16 / 9;
 }
 
-.gh-card-meta,
-.gh-post-meta {
+.post-card-metadata,
+.article-byline {
     display: block;
     margin: 0 0 1rem;
     font-size: 1.4rem;
@@ -103,23 +100,23 @@ html,
     opacity: 0.8;
 }
 
-.gh-card-meta {
+.post-card-metadata {
     line-height: 1.2em;
 }
 
-.gh-card-content {
+.post-card-body {
     max-width: 720px;
     margin: 0 auto;
     text-align: center;
     font-size: 1.6rem;
 }
 
-.gh-card-content p {
+.post-card-body p {
     margin: 1.2rem 0;
     padding: 0 3vmin;
 }
 
-.gh-card-content > strong {
+.post-card-body > strong {
     display: inline-block;
     padding: 1px 0;
     font-weight: 500;
@@ -127,17 +124,17 @@ html,
     opacity: 0.75;
 }
 
-.gh-page-head {
+.archive-header {
     margin: 0 auto;
     padding: 8vmin 0 4vmin;
     text-align: center;
 }
 
-.gh-page-image {
+.archive-cover-image {
     margin: 4vmin 0 0;
 }
 
-.gh-page-head > p {
+.archive-header > p {
     max-width: 720px;
     margin: 0.3em auto 0;
     padding: 0 6vmin;
@@ -147,32 +144,31 @@ html,
 }
 
 @media (width <= 700px) {
-    .gh-page-head > p {
+    .archive-header > p {
         font-size: 1.6rem;
     }
 }
 
-.gh-header {
+.article-header {
     padding: 0 0 8vmin;
     text-align: center;
 }
 
-.gh-excerpt {
+.article-excerpt {
     margin: 1rem 0 0;
 }
 
-.gh-feature-image {
+.article-feature-image {
     grid-column: wide-start / wide-end;
     width: 100%;
     margin: 8vmin 0 0;
 }
 
-.gh-feature-image img {
-    margin-inline: auto;
+.article-feature-image img {
     width: 100%;
 }
 
-.gh-author-image {
+.author-profile-image {
     height: 12vmin;
     width: 12vmin;
     margin: 0 auto 1.5em;
@@ -181,25 +177,22 @@ html,
     object-fit: cover;
 }
 
-.gh-author-meta {
+.author-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin: 2vmin 0 0;
     font-size: 1.2em;
 }
 
-.gh-author-links {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.gh-author-links a {
+.author-links a {
     position: relative;
     display: inline-flex;
     align-items: center;
     margin: 0 0.75vmin;
 }
 
-.gh-author-links a + a::before {
+.author-links a + a::before {
     display: block;
     content: "";
     margin: 0 1.25vmin 0 0;
@@ -210,7 +203,7 @@ html,
 }
 
 @media (width <= 700px) {
-    .gh-author-meta {
+    .author-links {
         font-size: 1.6rem;
     }
 }
