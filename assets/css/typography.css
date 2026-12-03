@@ -4,7 +4,6 @@
     --step-h2: clamp(2.88rem, 2.24rem + 2vw, 4.8rem);
     --step-h3: clamp(2.24rem, 1.92rem + 1vw, 3.2rem);
     --step-body: clamp(1.6rem, 1.5rem + 0.2vw, 1.8rem);
-    --step-small: clamp(1.2rem, 1.15rem + 0.2vw, 1.4rem);
 }
 
 body {
@@ -12,24 +11,36 @@ body {
     font-size: var(--step-body);
 }
 
-h1, h2, h3,
-.gh-hero-title {
+h1,
+h2,
+h3,
+.hero-title {
     font-family: var(--font-serif);
     font-optical-sizing: auto;
     font-weight: 500;
     letter-spacing: -0.01em;
 }
 
-h1 { font-size: var(--step-h1); }
-h2 { font-size: var(--step-h2); }
-h3 { font-size: var(--step-h3); }
+h1 {
+    font-size: var(--step-h1);
+}
 
-.gh-hero-title {
+h2 {
+    font-size: var(--step-h2);
+}
+
+h3 {
+    font-size: var(--step-h3);
+}
+
+.hero-title {
     font-size: var(--step-hero);
     line-height: 0.95;
 }
 
-code, pre, kbd, samp,
-.gh-byline-mono {
+code,
+pre,
+kbd,
+samp {
     font-family: var(--font-mono);
 }
