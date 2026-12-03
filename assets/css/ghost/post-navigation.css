@@ -1,48 +1,47 @@
-.gh-readmore {
+.post-navigation {
     padding: 8vmin 4vmin;
     font-size: 2.6rem;
 }
 
-.gh-readmore-inner {
+.post-navigation-layout {
     display: grid;
     gap: 8vmin;
     grid-template-columns: 1fr 1fr;
 }
 
-.gh-readmore-prev {
-    justify-content: flex-end;
+.post-navigation-older {
     text-align: right;
 }
 
-.gh-readmore a {
+.post-navigation a {
     display: flex;
     color: inherit;
     text-decoration: none;
 }
 
-.gh-readmore h4 {
+.post-navigation h4 {
     width: 100%;
     font-size: inherit;
 }
 
-.gh-readmore svg {
+.post-navigation svg {
     display: inline-block;
     vertical-align: middle;
     height: 1em;
     margin: 0.15em 0 0;
 }
 
-.gh-readmore svg + h4,
-.gh-readmore h4 + svg {
+.post-navigation svg + h4,
+.post-navigation h4 + svg {
     margin-left: 2vmin;
 }
 
 @media (width <= 700px) {
-    .gh-readmore {
+    .post-navigation {
         font-size: 1.6rem;
     }
 
-    .gh-readmore svg {
+    .post-navigation svg {
         margin: 0.1em 0 0;
     }
 }

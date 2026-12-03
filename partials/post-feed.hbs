@@ -1,0 +1,11 @@
+<div class="post-feed">
+    {{#foreach posts}}
+        {{> "post-card"}}
+    {{/foreach}}
+</div>
+
+<noscript>
+    <div class="post-feed-pagination">
+        {{pagination}}
+    </div>
+</noscript>

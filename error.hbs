@@ -1,86 +1,57 @@
 <!DOCTYPE html>
 <html
     lang="{{@site.locale}}"
-    x-data="{ light: localStorage.getItem('pegajoso-theme') === 'light' }"
-    x-init="$watch('light', value => localStorage.setItem('pegajoso-theme', value ? 'light' : 'dark'))"
-    :class="{ light: light }"
+    x-data="{ isLightTheme: localStorage.getItem('pegajoso-theme') === 'light', isMobileMenuOpen: false }"
+    x-init="$watch('isLightTheme', isLightThemeSelected => localStorage.setItem('pegajoso-theme', isLightThemeSelected ? 'light' : 'dark'))"
+    :class="{ 'light-theme': isLightTheme }"
 >
-<head>
+{{> "document-head"}}
+<body class="{{body_class}}" :class="{ 'mobile-menu-open': isMobileMenuOpen }">
+<div class="site-layout">
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    {{#if @custom.dev_mode}}
-        <script type="module" src="http://localhost:5173/@vite/client"></script>
-        <script type="module" src="http://localhost:5173/assets/js/main.js"></script>
-    {{else}}
-        <link rel="stylesheet" href="{{asset "built/main.css"}}" />
-        <script src="{{asset "built/main.js"}}" defer></script>
-    {{/if}}
+    {{> "site-header"}}
 
-    <title>{{meta_title}}</title>
+    <main class="site-main">
 
-    {{ghost_head}}
-    {{!-- Outputs important meta data and settings, should always be in <head> --}}
+        <section class="page-gutter error-page">
+            <div class="site-width-container">
 
-</head>
+                <section class="error-summary">
 
-<body class="{{body_class}}">
-<div class="gh-viewport">
+                    <h1 class="error-status-code">{{statusCode}}</h1>
+                    <p class="error-message">{{message}}</p>
+                    <p class="error-home-link"><a href="{{@site.url}}">Go to the front page →</a></p>
 
-{{> "site-header"}}
+                    {{#if errorDetails}}
+                        <section class="theme-errors">
+                            <h4>Theme errors:</h4>
+                            <ul class="theme-error-list">
+                                {{#foreach errorDetails}}
+                                    <li>
+                                        <h5 class="theme-error-rule">{{{rule}}}</h5>
 
-<main class="gh-main">
+                                        {{#foreach failures}}
+                                            <p><strong>Ref:</strong> {{ref}}</p>
+                                            <p><strong>Message:</strong> {{message}}</p>
+                                        {{/foreach}}
+                                    </li>
+                                {{/foreach}}
+                            </ul>
+                        </section>
+                    {{/if}}
 
-    <section class="gh-page gh-error">
-        <div class="gh-container">
-
-            <section class="gh-error-content">
-
-                <h1 class="gh-error-code">{{statusCode}}</h1>
-                <p class="gh-error-description">{{message}}</p>
-                <p class="gh-error-link"><a href="{{@site.url}}">Go to the front page →</a></p>
-
-                {{#if errorDetails}}
-                <section class="gh-error-stack">
-                    <h4>Theme errors:</h4>
-                    <ul class="gh-error-stack-list">
-                        {{#foreach errorDetails}}
-                        <li>
-                            <h5 class="gh-error-stack-function">{{{rule}}}</h5>
-
-                            {{#foreach failures}}
-                            <span class="gh-error-stack-file"><strong>Ref:</strong> {{ref}}</span><br>
-                            <span class="gh-error-stack-file"><strong>Message:</strong> {{message}}</span>
-                            {{/foreach}}
-                        </li>
-                        {{/foreach}}
-                    </ul>
                 </section>
-                {{/if}}
 
-            </section>
+            </div>
+        </section>
 
-        </div>
-    </section>
+    </main>
 
-</main>
-
-<footer class="gh-foot">
-    <div class="gh-container">
-        <div class="gh-foot-menu">
-            {{navigation type="secondary"}}
-        </div>
-        <div class="gh-foot-meta">
-            Published with <a href="https://ghost.org" target="_blank" rel="noopener">Ghost</a>
-        </div>
-    </div>
-</footer>
+    {{> "site-footer"}}
 
 </div>
 
-{{!-- <foot> --}}
 {{ghost_foot}}
-{{!-- Outputs important scripts - should always be included before closing body tag --}}
 
 </body>
 </html>

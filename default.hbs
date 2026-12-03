@@ -1,56 +1,27 @@
 <!DOCTYPE html>
 <html
     lang="{{@site.locale}}"
-    x-data="{ light: localStorage.getItem('pegajoso-theme') === 'light' }"
-    x-init="$watch('light', value => localStorage.setItem('pegajoso-theme', value ? 'light' : 'dark'))"
-    :class="{ light: light }"
+    x-data="{ isLightTheme: localStorage.getItem('pegajoso-theme') === 'light', isMobileMenuOpen: false }"
+    x-init="$watch('isLightTheme', isLightThemeSelected => localStorage.setItem('pegajoso-theme', isLightThemeSelected ? 'light' : 'dark'))"
+    :class="{ 'light-theme': isLightTheme }"
 >
-<head>
+{{> "document-head"}}
+<body class="{{body_class}}" :class="{ 'mobile-menu-open': isMobileMenuOpen }">
+<div class="site-layout">
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    {{#if @custom.dev_mode}}
-        <script type="module" src="http://localhost:5173/@vite/client"></script>
-        <script type="module" src="http://localhost:5173/assets/js/main.js"></script>
-    {{else}}
-        <link rel="stylesheet" href="{{asset "built/main.css"}}" />
-        <script src="{{asset "built/main.js"}}" defer></script>
-    {{/if}}
+    {{> "site-header"}}
 
-    <title>{{meta_title}}</title>
+    <main class="site-main">
 
-    {{ghost_head}}
-    {{!-- Outputs important meta data and settings, should always be in <head> --}}
+        {{{body}}}
 
-</head>
-<body class="{{body_class}}">
-<div class="gh-viewport">
+    </main>
 
-{{> "site-header"}}
-
-<main class="gh-main">
-
-    {{{body}}}
-    {{!-- All content gets inserted here, index.hbs, post.hbs, etc --}}
-
-</main>
-
-<footer class="gh-foot">
-    <div class="gh-container">
-        <div class="gh-foot-menu">
-            {{navigation type="secondary"}}
-        </div>
-        <div class="gh-foot-meta">
-            Published with <a href="https://ghost.org" target="_blank" rel="noopener">Ghost</a>
-        </div>
-    </div>
-</footer>
+    {{> "site-footer"}}
 
 </div>
 
-{{!-- <foot> --}}
 {{ghost_foot}}
-{{!-- Outputs important scripts - should always be included before closing body tag --}}
 
 </body>
 </html>

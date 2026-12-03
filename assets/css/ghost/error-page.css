@@ -1,4 +1,4 @@
-.gh-error {
+.error-page {
     flex: 1 0 auto;
     display: flex;
     flex-direction: column;
@@ -6,17 +6,16 @@
     padding-bottom: 2vmin;
 }
 
-.gh-error-content {
-    flex: 1 0 auto;
+.error-summary {
     text-align: center;
 }
 
-.gh-error-code {
+.error-status-code {
     margin: 0;
     font-size: 14vmin;
 }
 
-.gh-error-description {
+.error-message {
     max-width: 600px;
     margin: 0 auto;
     padding: 0 2rem;
@@ -26,31 +25,30 @@
     opacity: 0.6;
 }
 
-.gh-error-link {
-    display: block;
+.error-home-link {
     margin-top: 4vmin;
     font-size: 1.6rem;
 }
 
-.gh-error-stack {
+.theme-errors {
     max-width: 600px;
     margin: 0 auto;
     padding: 8vmin 0;
     text-align: left;
 }
 
-.gh-error-stack-list {
+.theme-error-list {
     margin: 4vmin 0 0;
     font-size: 1.4rem;
 }
 
-.gh-error-stack-list > li {
+.theme-error-list > li {
     padding: 2rem 0;
     margin: 0;
     border-top: 1px solid rgb(0 0 0 / 10%);
 }
 
-.gh-error-stack-function {
+.theme-error-rule {
     margin: 0 0 0.5em;
     font-size: 1.8rem;
     color: red;
